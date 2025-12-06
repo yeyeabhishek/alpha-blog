@@ -4,7 +4,9 @@
 </div>
 
 <div class= "text-center mt-4">
+<% if logged_in? && @user == current_user %>
 <%= link_to "Edit your Profile", edit_user_path(@user), class: "btn btn-outline-info" %>
+<% end %>
  </div>
 <% if @article.any? %>
   <div class="text-center mb-4">
@@ -21,8 +23,10 @@
         <p class="card-text"><%= truncate(article.description, length: 100) %></p>
         <div class="d-flex gap-2">
           <%= link_to 'View', article_path(article), class: "btn btn-outline-success" %>
-          <%= link_to 'Edit', edit_article_path(article), class: "btn btn-outline-primary" %>
-          <%= button_to 'Delete', article_path(article), method: :delete, data: { confirm: 'Are you sure?' }, class: "btn btn-outline-danger" %>
+          <% if logged_in? && article.user == current_user %>
+            <%= link_to 'Edit', edit_article_path(article), class: "btn btn-warning" %>
+            <%= button_to 'Delete', article_path(article), method: :delete, data: { confirm: 'Are you sure?' }, class: "btn btn-danger" %>
+          <% end %>
         </div>
       </div>
       <div class="card-footer text-muted small">

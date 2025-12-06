@@ -41,10 +41,24 @@
                 Articles
               </a>
               <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+               <% if logged_in? %>
                 <li><%= link_to "Create new Article", new_article_path, class: "dropdown-item" %></li>
+                <% end %>
                 <li><%= link_to "View Articles", articles_path, class: "dropdown-item" %></li>
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" href="#">Something else here</a></li>
+              </ul>
+            </li>
+            <% if logged_in? %>
+              <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <%= "(Admin)" if current_user.admin? %> Profile [<%= current_user.username %>]
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li><%= link_to "View your Profile", articles_path, class: "dropdown-item" %></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                <li><a class= "dropdown-item" user_path(current_user), class: "dropdown-item text-danger", method: :delete, data: {confirm: "Are you Sure"} >Delete your Profile</a></li>
               </ul>
             </li>
             <li class="nav-item">
@@ -53,6 +67,15 @@
             <li class="nav-item">
               <%= link_to 'Logout', logout_path, class: "nav-link" %>
             </li>
+            <% else %>
+            <li class="nav-item">
+              <%= link_to 'Log in', login_path, class: "nav-link" %>
+            </li>
+
+            <li class="nav-item">
+              <%= link_to 'Sign Up', signup_path, class: "nav-link" %>
+            </li>
+            <% end %>
           </ul>
           <form class="d-flex ms-3">
             <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
